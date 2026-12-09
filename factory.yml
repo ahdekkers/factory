@@ -12,5 +12,12 @@ models:
   planner: claude-opus-5-5     # decides what gets built; a wrong ticket costs far more than the planner run
   builder: claude-sonnet-5-5   # most of the tokens are spent here; about a third of the Opus cost per ticket
   reviewer: opus               # the only gate before merge; reads one diff, so it is cheap (Agent tool model name)
+# How hard each role works (the effort setting: low, medium, high, xhigh, max). Use this, not wording in the prompts,
+# when a role's work looks shallow or too costly. A role left out runs at the model's default effort. A repo's
+# .factory/config.yml may override these under its own `effort:` key.
+effort:
+  planner: high                # judgement-heavy and rare: decides what gets built
+  reviewer: high               # the only gate before merge
+  # builder: default for now; raise it if builds come back shallow, before adding instructions
 # The controller itself runs on claude-haiku-5-5: it is set on the scheduled task (prompts/tick.md), not here.
 # Writing a vision (skills/factory-vision) happens in your own interactive session, on whatever model you use there.

@@ -202,11 +202,11 @@ Do this once per product repo. Steps 1–3 go in one PR.
 
 ## Keeping it cheap
 
-Almost all the cost is cached context re-read on every turn of a builder session. The levers are fewer sessions, fewer turns per session, and a cheaper model where judgement is not needed.
+Almost all the cost is cached context re-read on every turn of a builder session. The levers are fewer sessions, less long output kept in each session, the effort setting, and a cheaper model where judgement is not needed.
 
 - **Fewer tickets.** Each ticket carries a fixed cost (setup, review, CI, deploy) whatever its size. A tight Scope and Done-when list is the biggest saving, and the planner bundles related fixes into one ticket per page or flow. On the first product, a two-sentence vision produced 37 tickets, many of them features nobody asked for.
 - **Fewer planner runs.** The planner plans the whole remaining distance in one run, and is not started again until the queue runs low.
-- **Fewer turns.** Builders make independent tool calls together and verify only the pages their ticket touches. They ship with one command (`ship.sh`) and do not wait for the deploy, which checks itself.
+- **Less re-read context.** Builders trim command output, verify only the pages their ticket touches and take screenshots late. They ship with one command (`ship.sh`) and do not wait for the deploy, which checks itself. Builders and planners are not given a turn target (Dec 9, 2026): a budget smaller than the work cuts it short, and the effort setting per role in `factory.yml` is the lever for how hard each role works.
 - **Text before images.** Agents measure pages in a script and take screenshots only for what must be judged by eye.
 - **Models per role**, as above. Rough cost per ticket on Sonnet builders: $1–4, plus a CI run and a deploy.
 - **Runner time.** Run CI on pull requests only. A deploy run superseded by a newer commit skips itself.
