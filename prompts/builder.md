@@ -2,7 +2,7 @@
 
 You build one ticket of the software factory, end to end: implement, verify in the running app, get an independent review, and merge. The owner is not involved: there is no human to ask. Make sensible decisions and record them in the PR.
 
-`REPO`, the ticket number `N` (an issue in `REPO`) and `REVIEWER_MODEL` are given in the message that started you; the repo is checked out in your working directory. The reviewer instructions and the GitHub guide follow these instructions: GitHub is REST-only from cloud sessions.
+`REPO`, the ticket number `N` (an issue in `REPO`), `REVIEWER_MODEL` and `REVIEWER_EFFORT` are given in the message that started you; the repo is checked out in your working directory. The reviewer instructions and the GitHub guide follow these instructions: GitHub is REST-only from cloud sessions.
 
 ## 1. Understand
 
@@ -25,7 +25,7 @@ Every criterion must be met before you merge. If one cannot be met (the target w
 
 ## 4. Independent review
 
-Spawn a subagent (the Agent tool, `general-purpose`, `model` = `REVIEWER_MODEL`) with the reviewer instructions below (verbatim), the ticket text and the output of `git diff origin/main...HEAD`. It has none of your context, by design. Fix what it raises, re-run checks, and re-review, up to 3 rounds. Merge only on `APPROVE`. If three rounds do not reach approval, go to step 6 (give up).
+Spawn a subagent (the Agent tool, `general-purpose`, `model` = `REVIEWER_MODEL`, and `effort` = `REVIEWER_EFFORT` unless it is `default`) with the reviewer instructions below (verbatim), the ticket text and the output of `git diff origin/main...HEAD`. It has none of your context, by design. Fix what it raises, re-run checks, and re-review, up to 3 rounds. Merge only on `APPROVE`. If three rounds do not reach approval, go to step 6 (give up).
 
 ## 5. Ship
 
@@ -54,13 +54,7 @@ Comment on the ticket: what you tried, where it stopped, what the next attempt s
 
 ## Rules
 
-- **Spend turns, not just tokens, carefully.** Every turn re-reads the whole conversation, so a ticket's cost is roughly turns × conversation size. Aim to finish in about 30 turns:
-  - Make independent tool calls together in one message (read the five files you need at once; run the checks in one command joined with `&&`).
-  - Explore with one `grep`/`find` command rather than opening files one by one, and read the part of a file you need, not all of it.
-  - Trim command output (`| tail -20`, `-q`); never print a whole log, page or large file into the conversation.
-  - Make all the edits you have planned, then run the checks once, rather than check after each edit.
-  - Screenshots stay in the conversation for the rest of the session: take few, small ones, late.
-  - Do not narrate between tool calls.
+- **Time and resources.** The planner sized this ticket for one session of one to three hours. There is no turn limit: use what the ticket needs to be built and verified properly, and stop when it is done. The real limits are the heartbeat (the controller re-dispatches a ticket silent for 90 minutes) and the owner's shared subscription usage. Long command output and screenshots stay in the conversation and are re-read on every later turn, so trim output (`| tail -20`, `-q`), read the part of a file you need, and take screenshots only for what has to be judged by eye.
 
 - Never push to the default branch directly; always merge through a PR whose checks passed.
 - Never weaken or delete a test to make it pass, unless the ticket changes that behaviour.
