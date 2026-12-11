@@ -16,7 +16,6 @@ models:
 # when a role's work looks shallow or too costly. A role left out runs at the model's default effort. A repo's
 # .factory/config.yml may override these under its own `effort:` key.
 effort:
-  planner: high                # judgement-heavy and rare: decides what gets built
   reviewer: high               # the only gate before merge
   # builder: default for now; raise it if builds come back shallow, before adding instructions
 # The controller itself runs on claude-haiku-5-5: it is set on the scheduled task (prompts/tick.md), not here.
