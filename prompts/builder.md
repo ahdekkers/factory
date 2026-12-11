@@ -19,7 +19,7 @@ You build one ticket of the software factory, end to end: implement, verify in t
 
 ## 3. Verify in the running app
 
-If the config has `cloud_up`, run it, then use Playwright to check every acceptance criterion in the running app, on the pages this ticket touches only, at a phone viewport (`devices['iPhone 13']`) and, where the ticket affects desktop, at 1440×900. Check what can be measured (text, sizes, positions, overflow, status codes) in the script and print the result; take screenshots (deviceScaleFactor 1) only for what has to be judged by eye, and look at each once. A criterion you could not check is not met.
+If the config has `cloud_up`, run it once and keep the app running for the whole ticket (do not restart it between checks; restart only if you changed backend code or the seed), then use Playwright to check every acceptance criterion in the running app, on the pages this ticket touches only, at a phone viewport (`devices['iPhone 13']`) and, where the ticket affects desktop, at 1440×900. Check what can be measured (text, sizes, positions, overflow, status codes) in the script and print the result; take screenshots (deviceScaleFactor 1) only for what has to be judged by eye, and look at each once. A criterion you could not check is not met.
 
 Every criterion must be met before you merge. If one cannot be met (the target was wrong, or meeting it would break something else) and the rest of the change is worth having, you may merge, but say so plainly: list it under **Not met** in the PR, and after the ticket closes comment `factory-unmet: <criterion>: <why>` on it. The planner reads those. If the ticket *is* the bootstrap of `cloud_up`, the verification is that a fresh run of the script works end to end.
 
