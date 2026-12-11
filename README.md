@@ -61,6 +61,7 @@ There is no database. Each product repo's issues are the queue, and labels are t
 | `factory:building` | A builder has it. The issue has a `factory-session: <id>` comment and `factory-heartbeat:` comments every 30 minutes. |
 | `factory:stuck` | `max_attempts` builders failed. The next planner run sees it and can file a different approach. |
 | `factory:incident` | Filed by a failed deploy. Built ahead of everything else, even when the vision is met. |
+| `factory:signal` | A marker issue the planner opens and closes as its last act. Its closing fires the controller's issue-closed trigger, so builders start as soon as the planner has filed everything. Never built, never counted as work. |
 | `factory:bootstrap` | The ticket that creates the repo's cloud preview (`cloud_up`). Product tickets wait until it is done. |
 | `factory:log` | The repo's one open `Factory log` issue: one comment per planner run, the factory's memory and your window into it. |
 

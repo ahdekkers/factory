@@ -16,7 +16,8 @@ Besides the hourly schedule, a tick also starts when a `factory` issue is closed
 
 1. **Run-level lock.** Before anything else, `list_sessions` and look for another session titled like yours (`Factory controller tick`) that is still working and started in the last 10 minutes. If one exists, reply `Nothing to report.` and stop: it will see what you would have seen. The hourly tick is the safety net for anything missed.
 2. **Ticket-level lock.** Before `create_session` for a ticket, relabel it `factory:building`, then re-read its comments. If a `factory-session:` comment already appeared since you started, someone else took it: skip it. Only after `create_session` succeeds, comment `factory-session: <id>`.
-3. **An event tick is a normal tick**, with the same steps and caps. If the event message names the closed issue, it is only a hint: re-read the queue rather than trusting it.
+3. **Planner wake-up.** A planner ends a run by opening and closing an issue labelled `factory:signal`. That closing is the event you may have been started by: treat it like any other closed issue (run the whole tick; builders for the new tickets start now). Never dispatch a `factory:signal` issue and never count it as work.
+4. **An event tick is a normal tick**, with the same steps and caps. If the event message names the closed issue, it is only a hint: re-read the queue rather than trusting it.
 
 ## Pause
 

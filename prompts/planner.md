@@ -53,7 +53,7 @@ Open issues labelled `factory:incident` (filed by the deploy workflow) are ticke
 
 ## 5. Log
 
-Add one comment to the `Factory log` issue, starting `**Planner run <UTC time>**` (or `**Vision met**`), then `VISION.md sha: <sha>` (from `gh api repos/<REPO>/contents/VISION.md -q .sha`), then: tickets created today vs cap, each Done-when criterion as met or not met, tickets filed (ready and blocked), any direction decided, and `Ideas for the owner`. Under 30 lines. Then stop. Your final message is one line: tickets filed this run.
+Add one comment to the `Factory log` issue, starting `**Planner run <UTC time>**` (or `**Vision met**`), then `VISION.md sha: <sha>` (from `gh api repos/<REPO>/contents/VISION.md -q .sha`), then: tickets created today vs cap, each Done-when criterion as met or not met, tickets filed (ready and blocked), any direction decided, and `Ideas for the owner`. Under 30 lines. Then, if you filed any ready tickets (or released incidents), send the controller its wake-up: create an issue titled `Planner done <UTC time>` with labels `factory` and `factory:signal` (create the label if it is missing), then close it at once. Its closing fires the controller's issue-closed trigger, so builders start now, after every ticket exists, instead of at the next hourly tick. Do this last: closing it earlier would start builders on a half-filled queue. Then stop. Your final message is one line: tickets filed this run.
 
 ## Rules
 
